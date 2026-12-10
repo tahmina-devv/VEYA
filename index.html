@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEYA — Modern Period Care</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --ivory: #FAF7F2;
+      --plum: #3B1228;
+      --coral: #E86A50;
+      --sand: #EFE9DF;
+      --ink: #1D1A1D;
+      --border: rgba(59, 18, 40, 0.1);
+      --muted: rgba(29, 26, 29, 0.72);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--ivory);
+      overflow-x: hidden;
+    }
+
+    .site-nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 90;
+      min-height: 72px;
+      padding: 0 clamp(20px, 5vw, 72px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .site-nav-brand {
+      color: var(--plum);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.07em;
+      text-decoration: none;
+    }
+
+    .site-nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(24px, 3.2vw, 48px);
+    }
+
+    .site-nav-links a {
+      color: rgba(59, 18, 40, 0.78);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    .site-nav-links a:hover,
+    .site-nav-links a:focus-visible {
+      color: var(--coral);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--plum);
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      margin: 5px 0;
+      background: currentColor;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+
+    .site-nav.is-open .menu-toggle span:first-child {
+      transform: translateY(3.25px) rotate(45deg);
+    }
+
+    .site-nav.is-open .menu-toggle span:last-child {
+      transform: translateY(-3.25px) rotate(-45deg);
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    .floating-pad-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-pad-img {
+      width: clamp(260px, 34vw, 430px);
+      height: auto;
+      object-fit: contain;
+      user-select: none;
+      will-change: transform, opacity;
+      transform: translate3d(0, -30px, 0);
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      padding-top: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-tagline {
+      position: absolute;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 20;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #E86A50;
+      opacity: 1;
+      pointer-events: none;
+    }
+
+    .product-stage {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 130px;
+    }
+
+    .hero-headline {
+      position: absolute;
+      z-index: 40;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      padding: 0 1.5rem;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--plum);
+      line-height: 1.05;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .headline-primary {
+      display: block;
+      font-weight: 700;
+      font-size: clamp(3.25rem, 7.2vw, 6.25rem);
+      letter-spacing: -0.035em;
+    }
+
+    .headline-secondary {
+      display: block;
+      margin-top: 0.12em;
+      font-weight: 400;
+      font-size: clamp(2.25rem, 4.8vw, 4.15rem);
+      letter-spacing: -0.025em;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      z-index: 40;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: rgba(29, 26, 29, 0.55);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+    }
+
+    .scroll-cue svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .anatomy-section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      padding: 6rem 6vw;
+      display: flex;
+      align-items: center;
+    }
+
+    .anatomy-grid {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    .anatomy-pad-slot {
+      min-height: 440px;
+      pointer-events: none;
+    }
+
+    .anatomy-content {
+      position: relative;
+      z-index: 40;
+      max-width: 490px;
+      justify-self: start;
+    }
+
+    .anatomy-title {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--plum);
+      margin-bottom: 1.15rem;
+    }
+
+    .anatomy-lead {
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: rgba(29, 26, 29, 0.78);
+      margin-bottom: 2.5rem;
+    }
+
+    .specs-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 2.25rem 1fr;
+      gap: 0.75rem;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .spec-index {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--coral);
+      padding-top: 0.15rem;
+    }
+
+    .spec-body h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      color: var(--plum);
+      margin-bottom: 0.3rem;
+    }
+
+    .spec-body p {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: rgba(29, 26, 29, 0.72);
+    }
+
+    .collection-section {
+      position: relative;
+      width: 100%;
+      padding: 6rem 6vw 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .collection-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .collection-header {
+      position: relative;
+      z-index: 40;
+      max-width: 560px;
+      margin-bottom: 5.5rem;
+    }
+
+    .collection-title {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--plum);
+    }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.25rem;
+      align-items: stretch;
+    }
+
+    .product-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card {
+      position: relative;
+      width: 100%;
+      min-height: 410px;
+      padding: 0 1.75rem 2rem;
+      border-radius: 28px;
+      background-color: var(--sand);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: visible;
+    }
+
+    .product-card-slot {
+      position: relative;
+      width: 100%;
+      height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-visual-img {
+      position: relative;
+      z-index: 2;
+      width: clamp(190px, 20vw, 245px);
+      height: auto;
+      object-fit: contain;
+      transform: translateY(-24%) rotate(-6deg);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .day-visual-img {
+      width: clamp(270px, 27vw, 325px);
+      transform: translateY(-39%) rotate(-6deg);
+    }
+
+    .night-visual-img {
+      width: clamp(205px, 20vw, 245px);
+      transform: translateY(-35%) rotate(-6deg);
+    }
+
+    .product-meta {
+      position: relative;
+      z-index: 3;
+      padding-top: 0.25rem;
+    }
+
+    .product-index {
+      display: inline-block;
+      margin-bottom: 0.45rem;
+      color: var(--coral);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+    }
+
+    .product-name {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: var(--plum);
+      margin-bottom: 0.45rem;
+    }
+
+    .product-usage {
+      font-size: 0.93rem;
+      line-height: 1.55;
+      color: rgba(29, 26, 29, 0.76);
+      max-width: 32ch;
+    }
+
+    @media (max-width: 900px) {
+      .hero-pad-img {
+        width: clamp(205px, 54vw, 280px);
+      }
+
+      .anatomy-section {
+        padding: 3.5rem 1.5rem 5rem;
+        align-items: flex-start;
+      }
+
+      .anatomy-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .anatomy-pad-slot {
+        min-height: 280px;
+      }
+
+      .anatomy-content {
+        max-width: 100%;
+      }
+
+      .collection-section {
+        padding: 4.5rem 1.5rem 3.5rem;
+      }
+
+      .collection-header {
+        margin-bottom: 3rem;
+      }
+
+      .collection-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .product-card {
+        min-height: 345px;
+        padding: 0 1.5rem 1.6rem;
+        border-radius: 24px;
+      }
+
+      .product-card-slot {
+        height: 225px;
+      }
+
+      .card-visual-img {
+        width: clamp(190px, 56vw, 245px);
+      }
+
+      .day-visual-img {
+        width: clamp(265px, 72vw, 320px);
+        transform: translateY(-36%) rotate(-6deg);
+      }
+
+      .night-visual-img {
+        width: clamp(205px, 58vw, 245px);
+        transform: translateY(-32%) rotate(-6deg);
+      }
+    }
+
+    
+    .life-section,
+    .range-section,
+    #perspective-title {
+      scroll-margin-top: 104px;
+    }
+
+    .manifesto-section {
+      width: 100%;
+      min-height: 100svh;
+      overflow: clip;
+    }
+
+    .life-section {
+      height: 100svh;
+      min-height: 650px;
+      padding: 24px 4vw;
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(340px, 0.9fr);
+      align-items: center;
+      gap: clamp(42px, 5.8vw, 94px);
+      background: var(--ivory);
+    }
+
+    .life-media {
+      position: relative;
+      width: 100%;
+      height: calc(100svh - 48px);
+      max-height: 860px;
+      min-height: 0;
+      overflow: hidden;
+      background: var(--sand);
+    }
+
+    .life-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% 48%;
+    }
+
+    .life-copy {
+      width: 100%;
+      max-width: 460px;
+      align-self: center;
+      padding: 12px 0;
+    }
+
+    .life-title {
+      color: var(--plum);
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(3.15rem, 4.3vw, 4.9rem);
+      font-weight: 500;
+      letter-spacing: -0.065em;
+      line-height: 0.96;
+    }
+
+    .life-title span {
+      display: block;
+    }
+
+    .life-title em {
+      font-weight: 400;
+      font-style: italic;
+      color: var(--coral);
+    }
+
+    .life-description {
+      max-width: 375px;
+      margin-top: clamp(20px, 3vh, 30px);
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+
+    .life-footer {
+      margin-top: clamp(28px, 4vh, 42px);
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .life-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--plum);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--plum);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .life-cta:hover {
+      color: var(--coral);
+      border-color: var(--coral);
+    }
+
+    .life-meta {
+      color: rgba(59, 18, 40, 0.58);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .range-section {
+      height: 100svh;
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      padding: clamp(54px, 8vh, 78px) 7vw;
+      background: #F4EFE8;
+    }
+
+    .range-inner {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .range-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 42px;
+      margin-bottom: clamp(48px, 7.5vh, 72px);
+    }
+
+    .range-heading-main {
+      max-width: 780px;
+    }
+
+    .range-title {
+      color: var(--plum);
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(2.95rem, 4.9vw, 4.65rem);
+      font-weight: 600;
+      letter-spacing: -0.065em;
+      line-height: 0.99;
+    }
+
+    .range-title em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .range-note {
+      max-width: 255px;
+      padding-bottom: 6px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+
+    .range-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid rgba(59, 18, 40, 0.45);
+    }
+
+    .range-item {
+      min-height: 230px;
+      padding: 26px 34px 12px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .range-item + .range-item {
+      padding-left: 34px;
+      border-left: 1px solid var(--border);
+    }
+
+    .range-index {
+      display: block;
+      margin-bottom: 24px;
+      color: var(--coral);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .range-name {
+      color: var(--plum);
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(2.5rem, 3.8vw, 3.75rem);
+      font-weight: 600;
+      letter-spacing: -0.06em;
+      line-height: 1;
+    }
+
+    .range-category {
+      display: block;
+      margin-top: 10px;
+      color: rgba(59, 18, 40, 0.65);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .range-description {
+      max-width: 265px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+
+    .range-link {
+      display: inline-block;
+      margin-top: 24px;
+      color: var(--plum);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(59, 18, 40, 0.35);
+      padding-bottom: 3px;
+      width: fit-content;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .range-link:hover {
+      color: var(--coral);
+      border-color: var(--coral);
+    }
+
+    .manifesto-section {
+      height: 100svh;
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      padding: clamp(56px, 8vh, 82px) 8vw;
+      background: var(--plum);
+      color: var(--ivory);
+    }
+
+    .manifesto-inner {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .manifesto-title {
+      max-width: 980px;
+      margin-bottom: clamp(44px, 6.5vh, 64px);
+      color: var(--ivory);
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(2.9rem, 5.2vw, 5rem);
+      font-weight: 400;
+      letter-spacing: -0.06em;
+      line-height: 1.03;
+    }
+
+    .manifesto-title em {
+      color: #E9A08D;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .principles {
+      list-style: none;
+      border-top: 1px solid rgba(250, 247, 242, 0.28);
+    }
+
+    .principles li {
+      min-height: 66px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 24px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(250, 247, 242, 0.28);
+    }
+
+    .principle-text {
+      color: rgba(250, 247, 242, 0.95);
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(1rem, 1.45vw, 1.2rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .principle-detail {
+      color: rgba(250, 247, 242, 0.62);
+      font-size: 12px;
+      max-width: 340px;
+      text-align: right;
+    }
+
+    @media (max-width: 1050px) and (min-width: 761px) {
+      .life-section {
+        grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.9fr);
+        gap: 38px;
+        padding-inline: 28px;
+      }
+
+      .life-title {
+        font-size: clamp(3rem, 5vw, 4.3rem);
+      }
+
+      .range-section,
+      .manifesto-section {
+        padding-inline: 5vw;
+      }
+
+      .principle-detail {
+        display: none;
+      }
+    }
+
+    @media (max-height: 720px) and (min-width: 761px) {
+      .life-section,
+      .range-section,
+      .manifesto-section {
+        height: auto;
+        min-height: 100svh;
+        overflow: visible;
+      }
+
+      .life-section {
+        padding-block: 22px;
+      }
+
+      .life-media {
+        height: calc(100svh - 44px);
+        min-height: 500px;
+      }
+
+      .life-title {
+        font-size: clamp(3rem, 4vw, 4.2rem);
+      }
+
+      .range-section,
+      .manifesto-section {
+        padding-block: 58px;
+      }
+
+      .range-heading {
+        margin-bottom: 46px;
+      }
+
+      .manifesto-title {
+        font-size: clamp(2.8rem, 4.8vw, 4.4rem);
+        margin-bottom: 42px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .life-section,
+      .range-section,
+      .manifesto-section {
+        height: auto;
+        min-height: 100svh;
+        overflow: visible;
+      }
+
+      .life-section {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px;
+      }
+
+      .life-media {
+        height: 42svh;
+        min-height: 270px;
+        max-height: 440px;
+      }
+
+      .life-copy {
+        max-width: 620px;
+        padding: 34px 12px 42px;
+      }
+
+      .life-title {
+        font-size: clamp(3.1rem, 11.8vw, 4.6rem);
+      }
+
+      .life-description {
+        margin-top: 22px;
+        font-size: 12.5px;
+      }
+
+      .life-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .range-section {
+        padding: 76px 24px 82px;
+      }
+
+      .range-heading {
+        display: block;
+        margin-bottom: 42px;
+      }
+
+      .range-title {
+        font-size: clamp(2.9rem, 10.5vw, 4.2rem);
+      }
+
+      .range-note {
+        margin-top: 16px;
+        max-width: 310px;
+      }
+
+      .range-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .range-item,
+      .range-item + .range-item {
+        min-height: 0;
+        padding: 24px 0 28px;
+        border-left: 0;
+      }
+
+      .range-index {
+        margin-bottom: 14px;
+      }
+
+      .range-name {
+        font-size: 3rem;
+      }
+
+      .range-category {
+        margin-top: 8px;
+      }
+
+      .range-description {
+        margin-top: 14px;
+        max-width: 330px;
+      }
+
+      .range-link {
+        margin-top: 18px;
+      }
+
+      .manifesto-section {
+        padding: 78px 24px 76px;
+      }
+
+      .manifesto-title {
+        margin-bottom: 44px;
+        font-size: clamp(2.8rem, 10.5vw, 4.2rem);
+      }
+
+      .principles li {
+        min-height: 68px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+
+      .principle-detail {
+        display: block;
+        max-width: none;
+        text-align: left;
+      }
+
+      .principle-text {
+        font-size: 1rem;
+        line-height: 1.45;
+      }
+    }
+
+    
+    .editorial-proof-section {
+      width: 100%;
+      padding: 7rem 6vw;
+      background-color: var(--ivory);
+    }
+
+    .editorial-proof-inner {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .editorial-quote {
+      max-width: 30ch;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+      color: var(--plum);
+      margin-bottom: 2rem;
+    }
+
+    .editorial-quote strong {
+      font-weight: 700;
+    }
+
+    .editorial-quote .quote-mark {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.08em;
+      line-height: 0;
+      color: var(--coral);
+      vertical-align: -0.08em;
+      user-select: none;
+    }
+
+    .editorial-quote .quote-mark--open {
+      margin-right: 0.06em;
+    }
+
+    .editorial-quote .quote-mark--close {
+      margin-left: 0.06em;
+    }
+
+    .quote-attribution {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 4.5rem;
+    }
+
+    .author-name {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      color: var(--plum);
+    }
+
+    .author-role {
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(29, 26, 29, 0.56);
+    }
+
+    .press-strip {
+      width: 100%;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .press-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(29, 26, 29, 0.48);
+    }
+
+    .press-list {
+      width: 100%;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem 3.5rem;
+    }
+
+    .press-item {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      letter-spacing: 0.04em;
+      color: rgba(59, 18, 40, 0.42);
+      transition: color 0.25s ease;
+    }
+
+    .press-item.italic-wordmark {
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: -0.01em;
+      font-size: clamp(1.15rem, 1.7vw, 1.35rem);
+    }
+
+    .press-item.mono-badge {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .press-item:hover {
+      color: var(--plum);
+    }
+
+    @media (max-width: 700px) {
+      .editorial-proof-section {
+        padding: 5rem 1.5rem;
+      }
+
+      .quote-attribution {
+        margin-bottom: 3.25rem;
+      }
+
+      .press-list {
+        gap: 1.15rem 2rem;
+      }
+    }
+
+    
+    .faq-section {
+      --faq-border: rgba(59, 18, 40, 0.14);
+      --faq-muted: rgba(29, 26, 29, 0.74);
+      min-height: 100svh;
+      padding: clamp(4.5rem, 8vh, 7rem) 6vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--ivory);
+    }
+
+    .faq-inner {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    .faq-header {
+      margin-bottom: clamp(2.75rem, 5vh, 4rem);
+    }
+
+    .faq-title {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: var(--plum);
+    }
+
+    .faq-title em {
+      font-weight: 400;
+      font-style: italic;
+      color: var(--coral);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .pad-faq {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pad-wing {
+      width: 164px;
+      height: 22px;
+      display: block;
+      pointer-events: none;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+
+    .pad-wing--top {
+      margin-bottom: -1px;
+      transform-origin: bottom center;
+      transform: scaleY(0.75);
+    }
+
+    .pad-wing--bottom {
+      margin-top: -1px;
+      transform-origin: top center;
+      transform: scaleY(0.75);
+    }
+
+    .pad-wing path {
+      fill: var(--sand);
+      stroke: var(--faq-border);
+      stroke-width: 1.2;
+      transition: fill 0.35s ease, stroke 0.35s ease;
+    }
+
+    .pad-body {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      background-color: var(--sand);
+      border: 1px solid var(--faq-border);
+      border-radius: 26px;
+      overflow: hidden;
+      transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        border-radius 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pad-trigger {
+      width: 100%;
+      min-height: 60px;
+      background: transparent;
+      border: 0;
+      outline: none;
+      padding: 1.35rem 1.75rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 1rem;
+      text-align: left;
+      cursor: pointer;
+      color: var(--plum);
+      font-family: 'DM Sans', sans-serif;
+      touch-action: manipulation;
+    }
+
+    .pad-trigger:focus,
+    .pad-trigger:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
+
+    .pad-question {
+      font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+      color: var(--plum);
+    }
+
+    .pad-indicator {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      border: 1px solid rgba(59, 18, 40, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--plum);
+      transition:
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .pad-indicator svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+    }
+
+    .pad-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pad-panel-inner {
+      overflow: hidden;
+    }
+
+    .pad-answer {
+      padding: 0 1.75rem 1.65rem 1.75rem;
+      font-size: 0.94rem;
+      line-height: 1.68;
+      color: var(--faq-muted);
+      max-width: 64ch;
+    }
+
+    @media (hover: hover) {
+      .pad-faq:hover .pad-body {
+        border-color: rgba(59, 18, 40, 0.26);
+      }
+
+      .pad-faq:hover .pad-wing path {
+        stroke: rgba(59, 18, 40, 0.26);
+      }
+    }
+
+    .pad-faq.is-open {
+      margin-block: 0.3rem;
+    }
+
+    .pad-faq.is-open .pad-wing--top {
+      transform: scaleY(1.16) translateY(-1px);
+    }
+
+    .pad-faq.is-open .pad-wing--bottom {
+      transform: scaleY(1.16) translateY(1px);
+    }
+
+    .pad-faq.is-open .pad-wing path {
+      fill: #F5EFE6;
+      stroke: var(--faq-border);
+    }
+
+    .pad-faq.is-open .pad-body {
+      background-color: #F5EFE6;
+      border-color: var(--faq-border);
+      border-radius: 30px;
+    }
+
+    .pad-faq.is-open .pad-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .pad-faq.is-open .pad-indicator {
+      transform: rotate(45deg);
+      background-color: var(--plum);
+      border-color: var(--plum);
+      color: var(--ivory);
+    }
+
+    @media (max-width: 640px) {
+      .faq-section {
+        min-height: auto;
+        padding:
+          calc(2.75rem + env(safe-area-inset-top))
+          calc(1.1rem + env(safe-area-inset-right))
+          calc(3rem + env(safe-area-inset-bottom))
+          calc(1.1rem + env(safe-area-inset-left));
+        align-items: flex-start;
+      }
+
+      .faq-header {
+        margin-bottom: 2rem;
+      }
+
+      .faq-title {
+        font-size: clamp(1.95rem, 8.2vw, 2.5rem);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+
+      .faq-list {
+        gap: 1.05rem;
+      }
+
+      .pad-wing {
+        width: 118px;
+        height: 16px;
+      }
+
+      .pad-body {
+        border-radius: 22px;
+      }
+
+      .pad-faq.is-open .pad-body {
+        border-radius: 24px;
+      }
+
+      .pad-trigger {
+        min-height: 58px;
+        padding: 1.05rem 1.15rem;
+        gap: 0.75rem;
+      }
+
+      .pad-question {
+        font-size: 0.98rem;
+        line-height: 1.38;
+      }
+
+      .pad-indicator {
+        width: 32px;
+        height: 32px;
+      }
+
+      .pad-answer {
+        padding: 0 1.15rem 1.3rem 1.15rem;
+        font-size: 0.92rem;
+        line-height: 1.65;
+      }
+    }
+
+    
+    .wrap {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .finale {
+      background-color: var(--plum);
+      color: var(--ivory);
+      padding: 8rem 6vw clamp(2.5rem, 6vh, 4.5rem);
+      overflow: hidden;
+    }
+
+    .finale-top {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 3rem;
+      align-items: end;
+    }
+
+    .finale-line {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(2.25rem, 4.8vw, 4.15rem);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+
+    .finale-line strong {
+      display: block;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+    }
+
+    .finale-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+
+    .finale-side p {
+      max-width: 34ch;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: rgba(250, 247, 242, 0.74);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      background-color: var(--coral);
+      color: var(--plum);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--ivory);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--ivory);
+      outline-offset: 3px;
+    }
+
+    .finale-meta {
+      margin-top: 6rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(250, 247, 242, 0.18);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: rgba(250, 247, 242, 0.66);
+    }
+
+    .footer-links {
+      margin-top: 3rem;
+      padding: 1.4rem 0;
+      border-top: 1px solid rgba(250, 247, 242, 0.18);
+      border-bottom: 1px solid rgba(250, 247, 242, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .social-links,
+    .footer-link-group {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .social-link {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ivory);
+      border: 1px solid rgba(250, 247, 242, 0.28);
+      border-radius: 50%;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .social-link:hover,
+    .social-link:focus-visible {
+      color: var(--plum);
+      background: var(--ivory);
+      border-color: var(--ivory);
+    }
+
+    .social-link svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .footer-text-link,
+    .privacy-policy summary {
+      color: rgba(250, 247, 242, 0.78);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .footer-text-link:hover,
+    .privacy-policy summary:hover {
+      color: var(--coral);
+    }
+
+    .privacy-policy {
+      position: relative;
+    }
+
+    .privacy-policy summary {
+      list-style: none;
+    }
+
+    .privacy-policy summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .privacy-copy {
+      position: absolute;
+      z-index: 5;
+      right: 0;
+      bottom: calc(100% + 14px);
+      width: min(340px, calc(100vw - 48px));
+      padding: 18px 20px;
+      background: var(--ivory);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 40px rgba(29, 26, 29, 0.14);
+      font-size: 0.78rem;
+      line-height: 1.65;
+    }
+
+    .privacy-copy p + p {
+      margin-top: 0.7rem;
+    }
+
+    .wordmark {
+      height: auto;
+      overflow: visible;
+      margin-top: 1.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: clamp(5rem, 34vw, 34rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      text-align: center;
+      white-space: nowrap;
+      color: var(--ivory);
+      user-select: none;
+    }
+
+    .wordmark span {
+      display: block;
+      margin-top: 0;
+    }
+
+    @media (max-width: 760px) {
+      .site-nav {
+        min-height: 66px;
+        padding-inline: 20px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .site-nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 20px;
+        background: rgba(250, 247, 242, 0.98);
+      }
+
+      .site-nav.is-open .site-nav-links {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .site-nav-links a {
+        padding: 15px 0;
+        border-top: 1px solid var(--border);
+        font-size: 0.78rem;
+      }
+
+      #perspective-title {
+        scroll-margin-top: 94px;
+      }
+
+      .hero {
+        min-height: 100svh;
+        padding-top: 66px;
+      }
+
+      .hero-headline {
+        top: 31%;
+        padding-inline: 1rem;
+      }
+
+      .headline-primary {
+        font-size: clamp(2.6rem, 10.8vw, 3.6rem);
+      }
+
+      .headline-secondary {
+        font-size: clamp(1.9rem, 8vw, 2.65rem);
+      }
+
+      .product-stage {
+        height: 66svh;
+        padding-bottom: 80px;
+      }
+
+      .hero-tagline {
+        right: 1.1rem;
+        bottom: 1.35rem;
+        font-size: 0.68rem;
+      }
+
+      .scroll-cue {
+        bottom: 1.2rem;
+        left: 1.2rem;
+        transform: none;
+        align-items: flex-start;
+        font-size: 0.72rem;
+      }
+
+      .anatomy-section {
+        padding-inline: 1.2rem;
+      }
+
+      .anatomy-pad-slot {
+        min-height: 245px;
+      }
+
+      .anatomy-title {
+        font-size: clamp(2rem, 8.5vw, 2.7rem);
+      }
+
+      .anatomy-lead {
+        margin-bottom: 1.5rem;
+        font-size: 0.96rem;
+      }
+
+      .spec-row {
+        padding: 1.05rem 0;
+      }
+
+      .range-section {
+        padding-inline: 21px;
+      }
+
+      .range-item,
+      .range-item + .range-item {
+        padding-block: 22px 25px;
+      }
+
+      .range-description {
+        margin-top: 12px;
+      }
+
+      .wordmark {
+        font-size: clamp(4.1rem, 27vw, 13rem);
+        letter-spacing: -0.075em;
+      }
+
+      .footer-links {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .footer-link-group {
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
+      .social-links {
+        gap: 12px;
+      }
+
+      .finale-meta {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .day-visual-img {
+        width: clamp(300px, 84vw, 350px);
+        transform: translateY(-28%) rotate(-6deg);
+      }
+
+      .night-visual-img {
+        width: clamp(145px, 42vw, 175px);
+        transform: translateY(-8%) rotate(-6deg);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .finale {
+        padding: 5.5rem 1.5rem clamp(2rem, 6vh, 3rem);
+      }
+
+      .finale-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .finale-meta {
+        margin-top: 4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-nav">
+    <a class="site-nav-brand" href="#hero" aria-label="VEYA home">VEYA</a>
+    <nav class="site-nav-links" id="site-nav-links" aria-label="Main navigation">
+      <a href="#collection">The Products</a>
+      <a href="#anatomy">Our Approach</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav-links">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <div class="floating-pad-layer id="floating-pad-layer" aria-hidden="true">
+    <img
+      id="veya-pad"
+      class="hero-pad-img"
+      src="period.png"
+      alt="VEYA FLEX winged sanitary pad"
+    />
+  </div>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="product-stage">
+        <h1 class="hero-headline" id="hero-headline">
+          <span class="headline-primary">Your cycle.</span>
+          <span class="headline-secondary">Your pace</span>
+        </h1>
+      </div>
+
+      <span class="hero-tagline">Designed around you</span>
+
+      <a href="#anatomy" class="scroll-cue" id="scroll-cue">
+        <span>Scroll</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 2v12M3.5 9.5 8 14l4.5-4.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </section>
+
+    <section class="anatomy-section" id="anatomy">
+      <div class="anatomy-grid">
+        <div class="anatomy-pad-slot" id="anatomy-pad-slot"></div>
+
+        <div class="anatomy-content">
+          <h2 class="anatomy-title">Thoughtfully crafted for comfort</h2>
+          <p class="anatomy-lead">
+            Built with ultra-soft, breathable layers and contoured wings that follow your body’s natural movement—without stiffness or bulk
+          </p>
+
+          <div class="specs-list">
+            <article class="spec-row">
+              <span class="spec-index">01</span>
+              <div class="spec-body">
+                <h3>Cotton-Soft Top Layer</h3>
+                <p>Micro-perforated, fragrance-free surface engineered for a dry, gentle feel against skin</p>
+              </div>
+            </article>
+
+            <article class="spec-row">
+              <span class="spec-index">02</span>
+              <div class="spec-body">
+                <h3>Adaptive Flex Wings</h3>
+                <p>Low-profile side wings anchor smoothly to keep the pad aligned through walking, workouts, and long days</p>
+              </div>
+            </article>
+
+            <article class="spec-row">
+              <span class="spec-index">03</span>
+              <div class="spec-body">
+                <h3>Air-Through Core</h3>
+                <p>Featherlight absorbent channels distribute moisture evenly while letting heat escape</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="collection-section" id="collection">
+      <div class="collection-inner">
+        <header class="collection-header">
+          <h2 class="collection-title">Three fits for every moment</h2>
+        </header>
+
+        <div class="collection-grid">
+          <article class="product-item" id="item-flex">
+            <div class="product-card" id="flex-card">
+              <div class="product-card-slot" id="flex-pad-slot">
+                <img
+                  id="flex-settled-img"
+                  class="card-visual-img"
+                  src="period.png"
+                  alt="VEYA FLEX pad"
+                  style="opacity: 0;"
+                />
+              </div>
+              <div class="product-meta">
+                <h3 class="product-name">VEYA FLEX</h3>
+                <p class="product-usage">Made for workouts, brisk walks, errands, and active days in motion</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-item" id="item-day">
+            <div class="product-card" id="day-card">
+              <div class="product-card-slot">
+                <img
+                  class="card-visual-img day-visual-img"
+                  src="veya-day.png"
+                  alt="VEYA DAY thin daily pad"
+                />
+              </div>
+              <div class="product-meta">
+                <h3 class="product-name">VEYA DAY</h3>
+                <p class="product-usage">Suited for classes, desk hours, casual outings, and regular daytime wear</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-item" id="item-night">
+            <div class="product-card" id="night-card">
+              <div class="product-card-slot">
+                <img
+                  class="card-visual-img night-visual-img"
+                  src="veya-night.png"
+                  alt="VEYA NIGHT extended-length winged pad"
+                />
+              </div>
+              <div class="product-meta">
+                <h3 class="product-name">VEYA NIGHT</h3>
+                <p class="product-usage">Designed for sleeping, lounging late, and longer stretches of rest</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="life-section" aria-labelledby="life-title">
+      <figure class="life-media">
+        <img
+          src="https://images.unsplash.com/photo-1671040798103-809aafeae245?auto=format&amp;fit=crop&amp;w=1800&amp;q=85"
+          alt="A woman getting ready in a softly sunlit bedroom"
+          fetchpriority="high"
+        />
+      </figure>
+
+      <div class="life-copy">
+        <h1 class="life-title" id="life-title">
+          <span>Move through</span>
+          <span>your day</span>
+          <span><em>without</em></span>
+          <span>compromise</span>
+        </h1>
+        <p class="life-description">
+          Period care designed around how you actually live—from slow mornings at home to long hours on your feet, with protection that stays out of the way
+        </p>
+
+        <div class="life-footer">
+          <a href="#range-title" class="life-cta">
+            <span>Explore the range</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <span class="life-meta">Flex · Day · Night</span>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="range-section" aria-labelledby="range-title">
+      <div class="range-inner">
+        <header class="range-heading">
+          <div class="range-heading-main">
+            <h2 class="range-title" id="range-title">
+              Built for the hours<br />you <em>actually</em> keep
+            </h2>
+          </div>
+          <p class="range-note">
+            Practical fits shaped around movement, steady hours, and uninterrupted rest
+          </p>
+        </header>
+
+        <div class="range-columns">
+          <article class="range-item">
+            <div>
+              <span class="range-index">MOTION</span>
+              <h3 class="range-name">FLEX</h3>
+              <span class="range-category">Training &amp; long walks</span>
+              <p class="range-description">
+                Stays put when you bend, stretch, or walk across town without shifting or bunching
+              </p>
+            </div>
+            <a href="#perspective-title" class="range-link">See how it fits</a>
+          </article>
+
+          <article class="range-item">
+            <div>
+              <span class="range-index">ROUTINE</span>
+              <h3 class="range-name">DAY</h3>
+              <span class="range-category">Classes, studio &amp; errands</span>
+              <p class="range-description">
+                Low-profile daily coverage meant to be forgotten once you step out the door
+              </p>
+            </div>
+            <a href="#perspective-title" class="range-link">See how it fits</a>
+          </article>
+
+          <article class="range-item">
+            <div>
+              <span class="range-index">REST</span>
+              <h3 class="range-name">NIGHT</h3>
+              <span class="range-category">Sleep &amp; quiet evenings</span>
+              <p class="range-description">
+                Extended back and side coverage for turning over through the night without waking up to check
+              </p>
+            </div>
+            <a href="#perspective-title" class="range-link">See how it fits</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="manifesto-section" aria-labelledby="perspective-title">
+      <div class="manifesto-inner">
+        <h2 class="manifesto-title" id="perspective-title">
+          Good essentials don’t ask for attention—they just <em>hold up</em>
+        </h2>
+
+        <ol class="principles">
+          <li>
+            <span class="principle-text">Soft against skin, no harsh edges.</span>
+            <span class="principle-detail">Breathable layers chosen for multi-hour wear</span>
+          </li>
+          <li>
+            <span class="principle-text">One cut does not fit every hour.</span>
+            <span class="principle-detail">Separate shapes for daytime motion and sleep</span>
+          </li>
+          <li>
+            <span class="principle-text">Honest details, zero fluff.</span>
+            <span class="principle-detail">Clear sizing and everyday reliability first</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="editorial-proof-section" aria-label="Customer reflection and standards">
+      <div class="editorial-proof-inner">
+        <blockquote class="editorial-quote">
+          <span class="quote-mark quote-mark--open" aria-hidden="true">“</span>It feels like <strong>nothing at all</strong>—even through an eight-hour workday and an evening run.<span class="quote-mark quote-mark--close" aria-hidden="true">”</span>
+        </blockquote>
+
+        <div class="quote-attribution">
+          <span class="author-name">Lina Al-Mansoor</span>
+          <span class="author-role">Verified Daily Subscriber — VEYA Flex &amp; Day</span>
+        </div>
+
+        <div class="press-strip">
+          <span class="press-label">Tested &amp; Featured By</span>
+          <ul class="press-list">
+            <li class="press-item">VOGUE ARABIA</li>
+            <li class="press-item italic-wordmark">The Cut</li>
+            <li class="press-item mono-badge">OEKO-TEX® Standard 100</li>
+            <li class="press-item">ALLURE</li>
+            <li class="press-item mono-badge">Dermatologically Tested</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="faq-inner">
+        <header class="faq-header">
+          <h2 class="faq-title" id="faq-title">
+            Everything you need to know, <em>unfolded</em>
+          </h2>
+        </header>
+
+        <div class="faq-list" id="faq-list">
+          
+          <article class="pad-faq is-open">
+            <svg class="pad-wing pad-wing--top" viewBox="0 0 160 24" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 4 24 C 18 24, 24 3, 44 3 L 116 3 C 136 3, 142 24, 156 24 Z" />
+            </svg>
+
+            <div class="pad-body">
+              <button class="pad-trigger" type="button" aria-expanded="true">
+                <span class="pad-question">What makes VEYA pads different from standard pads?</span>
+                <span class="pad-indicator" aria-hidden="true">
+                  <svg viewBox="0 0 14 14">
+                    <path d="M7 1v12M1 7h12" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </button>
+              <div class="pad-panel">
+                <div class="pad-panel-inner">
+                  <p class="pad-answer">
+                    Each VEYA pad combines a micro-perforated cotton-soft top layer with an air-through absorbent core and low-profile flex wings—engineered to stay thin, breathable, and secure through movement without stiffness
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <svg class="pad-wing pad-wing--bottom" viewBox="0 0 160 24" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 4 0 C 18 0, 24 21, 44 21 L 116 21 C 136 21, 142 0, 156 0 Z" />
+            </svg>
+          </article>
+
+          
+          <article class="pad-faq">
+            <svg class="pad-wing pad-wing--top" viewBox="0 0 160 24" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 4 24 C 18 24, 24 3, 44 3 L 116 3 C 136 3, 142 24, 156 24 Z" />
+            </svg>
+
+            <div class="pad-body">
+              <button class="pad-trigger" type="button" aria-expanded="false">
+                <span class="pad-question">How do I choose between FLEX, DAY, and NIGHT?</span>
+                <span class="pad-indicator" aria-hidden="true">
+                  <svg viewBox="0 0 14 14">
+                    <path d="M7 1v12M1 7h12" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </button>
+              <div class="pad-panel">
+                <div class="pad-panel-inner">
+                  <p class="pad-answer">
+                    Choose <strong>FLEX</strong> for workouts, brisk walks, and active days; <strong>DAY</strong> for low-profile coverage during classes or desk hours; and <strong>NIGHT</strong> for extended back and side protection while sleeping
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <svg class="pad-wing pad-wing--bottom" viewBox="0 0 160 24" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 4 0 C 18 0, 24 21, 44 21 L 116 21 C 136 21, 142 0, 156 0 Z" />
+            </svg>
+          </article>
+
+          
+          <article class="pad-faq">
+            <svg class="pad-wing pad-wing--top" viewBox="0 0 160 24" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 4 24 C 18 24, 24 3, 44 3 L 116 3 C 136 3, 142 24, 156 24 Z" />
+            </svg>
+
+            <div class="pad-body">
+              <button class="pad-trigger" type="button" aria-expanded="false">
+                <span class="pad-question">Are VEYA pads fragrance-free and safe for sensitive skin?</span>
+                <span class="pad-indicator" aria-hidden="true">
+                  <svg viewBox="0 0 14 14">
+                    <path d="M7 1v12M1 7h12" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </button>
+              <div class="pad-panel">
+                <div class="pad-panel-inner">
+                  <p class="pad-answer">
+                    Yes. Every layer is completely free of fragrances, dyes, and chlorine bleaching, and is dermatologically tested and OEKO-TEX® Standard 100 certified for multi-hour skin comfort
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <svg class="pad-wing pad-wing--bottom" viewBox="0 0 160 24" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 4 0 C 18 0, 24 21, 44 21 L 116 21 C 136 21, 142 0, 156 0 Z" />
+            </svg>
+          </article>
+
+          
+          <article class="pad-faq">
+            <svg class="pad-wing pad-wing--top" viewBox="0 0 160 24" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 4 24 C 18 24, 24 3, 44 3 L 116 3 C 136 3, 142 24, 156 24 Z" />
+            </svg>
+
+            <div class="pad-body">
+              <button class="pad-trigger" type="button" aria-expanded="false">
+                <span class="pad-question">Can I customize my subscription box mix?</span>
+                <span class="pad-indicator" aria-hidden="true">
+                  <svg viewBox="0 0 14 14">
+                    <path d="M7 1v12M1 7h12" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </button>
+              <div class="pad-panel">
+                <div class="pad-panel-inner">
+                  <p class="pad-answer">
+                    You can mix any ratio of FLEX, DAY, and NIGHT pads in your box, adjust your delivery cadence, or skip a month anytime before renewal
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <svg class="pad-wing pad-wing--bottom" viewBox="0 0 160 24" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 4 0 C 18 0, 24 21, 44 21 L 116 21 C 136 21, 142 0, 156 0 Z" />
+            </svg>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="finale" aria-label="VEYA">
+    <div class="wrap">
+      <div class="finale-top">
+        <p class="finale-line">Pick the fit.<strong>Carry on</strong></p>
+        <div class="finale-side">
+          <p>Fragrance-free, dermatologically tested and OEKO-TEX® Standard 100 certified</p>
+          <a class="btn" href="#collection">Find your fit</a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="social-links" id="social-links" aria-label="VEYA social channels">
+          <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.7" cy="6.5" r="0.8" fill="currentColor" stroke="none" /></svg>
+          </a>
+          <a class="social-link" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.1a4.1 4.1 0 1 1-3.4-4.05" /><path d="M14 4c.5 2.5 2.1 4.1 4.8 4.5" /></svg>
+          </a>
+          <a class="social-link" href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 20.2c.8-1 1.2-2.4 1.5-3.6l.8-3.1c.4.8 1.4 1.5 2.8 1.5 3.7 0 6.2-3.4 6.2-7.5 0-3.2-2.8-6.1-7.1-6.1-5.3 0-8.1 3.8-8.1 7 0 1.9.7 3.6 2.3 4.2.3.1.6 0 .7-.4l.3-1.1c.1-.3.1-.5-.2-.8-.5-.6-.8-1.3-.8-2.4 0-3.1 2.3-5.9 6-5.9 3.3 0 5.1 2 5.1 4.7 0 3.5-1.5 6.5-3.8 6.5-1.3 0-2.2-1.1-1.9-2.4.4-1.6 1.1-3.3 1.1-4.5 0-1-.5-1.8-1.6-1.8-1.3 0-2.3 1.3-2.3 3.1 0 1.1.4 1.9.4 1.9l-1.5 6.3c-.4 1.7-.1 3.8 0 4.8z" /></svg>
+          </a>
+        </div>
+        <div class="footer-link-group">
+          <a class="footer-text-link" href="#social-links">Contact</a>
+          <details class="privacy-policy" id="privacy-policy">
+            <summary>Privacy Policy</summary>
+            <div class="privacy-copy">
+              <p>VEYA is a portfolio concept. This demonstration does not include accounts, checkout, or forms for submitting personal information</p>
+              <p>The page loads third-party fonts, images, and animation libraries. Those services may receive technical request data when your browser loads their resources. Their own privacy policies apply to those requests</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="finale-meta">
+        <span>© 2026 VEYA</span>
+        <span>Modern period care</span>
+      </div>
+
+      <div class="wordmark" aria-hidden="true"><span>VEYA</span></div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const siteNav = document.querySelector('.site-nav');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const siteNavLinks = document.querySelectorAll('.site-nav-links a');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = siteNav.classList.toggle('is-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    });
+
+    siteNavLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        siteNav.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+      });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        siteNav.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+      }
+    });
+
+    const floatingLayer = document.getElementById('floating-pad-layer');
+    const pad = document.getElementById('veya-pad');
+    const settledFlexImg = document.getElementById('flex-settled-img');
+    const padSlot = document.getElementById('anatomy-pad-slot');
+    const heroHeadline = document.getElementById('hero-headline');
+    const scrollCue = document.getElementById('scroll-cue');
+
+    scrollCue.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('anatomy').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    const anatomySection = document.getElementById('anatomy');
+    const collectionSection = document.getElementById('collection');
+    gsap.set(settledFlexImg, { opacity: 0 });
+    gsap.set(floatingLayer, { opacity: 1 });
+
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const clamp01 = (v) => Math.min(1, Math.max(0, v));
+    const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+    let layout = null;
+
+    function measure() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const isMobile = vw <= 900;
+      const scrollY = window.scrollY;
+
+      const slotRect = padSlot.getBoundingClientRect();
+      const slotCenterX = slotRect.left + slotRect.width / 2;
+
+      layout = {
+        vw,
+        vh,
+        padWidth: pad.offsetWidth,
+        cardWidth: settledFlexImg.offsetWidth,
+        section2: {
+          x: isMobile ? 0 : slotCenterX - vw / 2,
+          y: isMobile ? -vh * 0.19 : 0,
+          scale: isMobile ? 0.72 : 0.94,
+          rotation: isMobile ? -4 : -8
+        },
+        s1: Math.max(1, anatomySection.getBoundingClientRect().top + scrollY - vh * 0.1),
+        s2Start: collectionSection.getBoundingClientRect().top + scrollY - vh * 1.05,
+        s2End: collectionSection.getBoundingClientRect().top + scrollY - vh * 0.2
+      };
+      layout.s2End = Math.max(layout.s2Start + 1, layout.s2End);
+    }
+
+    function renderPad() {
+      if (!layout) return;
+
+      const { vw, vh, padWidth, cardWidth, section2 } = layout;
+      const sc = window.scrollY;
+
+      if (sc <= layout.s2Start) {
+        const t = easeInOut(clamp01(sc / layout.s1));
+        gsap.set(pad, {
+          x: lerp(0, section2.x, t),
+          y: lerp(-30, section2.y, t),
+          scale: lerp(1, section2.scale, t),
+          rotation: lerp(0, section2.rotation, t)
+        });
+        return;
+      }
+
+      const cardRect = settledFlexImg.getBoundingClientRect();
+      const cardX = cardRect.left + cardRect.width / 2 - vw / 2;
+      const cardY = cardRect.top + cardRect.height / 2 - vh / 2;
+      const cardScale = padWidth ? cardWidth / padWidth : 0.56;
+
+      const t = easeInOut(clamp01((sc - layout.s2Start) / (layout.s2End - layout.s2Start)));
+
+      gsap.set(pad, {
+        x: lerp(section2.x, cardX, t),
+        y: lerp(section2.y, cardY, t),
+        scale: lerp(section2.scale, cardScale, t),
+        rotation: lerp(section2.rotation, -6, t)
+      });
+    }
+
+    const heroToAnatomyTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#anatomy',
+        start: 'top bottom',
+        end: 'top 10%',
+        scrub: 1.45,
+        invalidateOnRefresh: true
+      }
+    });
+
+    heroToAnatomyTl.to(
+      [heroHeadline, scrollCue],
+      {
+        opacity: 0,
+        y: -45,
+        duration: 0.35,
+        ease: 'power1.out'
+      },
+      0
+    );
+
+    gsap.from('.anatomy-content > *', {
+      y: 28,
+      opacity: 0,
+      duration: 0.85,
+      stagger: 0.12,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#anatomy',
+        start: 'top 62%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+
+    ScrollTrigger.create({
+      start: 0,
+      end: () => ScrollTrigger.maxScroll(window),
+      onUpdate: renderPad,
+      onRefresh: () => {
+        measure();
+        renderPad();
+      }
+    });
+    gsap.ticker.add(() => {
+      if (layout && window.scrollY > layout.s2Start - 1) renderPad();
+    });
+
+    window.addEventListener('resize', () => {
+      measure();
+      renderPad();
+    });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        measure();
+        renderPad();
+        ScrollTrigger.refresh();
+      });
+    }
+
+    measure();
+    renderPad();
+
+    gsap.from('.collection-header > *, .product-item', {
+      y: 26,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.12,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#collection',
+        start: 'top 68%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+    const faqItems = document.querySelectorAll('.pad-faq');
+
+    faqItems.forEach((item) => {
+      const trigger = item.querySelector('.pad-trigger');
+
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.contains('is-open');
+
+        faqItems.forEach((other) => {
+          other.classList.remove('is-open');
+          other.querySelector('.pad-trigger').setAttribute('aria-expanded', 'false');
+        });
+
+        if (!isOpen) {
+          item.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
